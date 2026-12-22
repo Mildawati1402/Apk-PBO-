@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk - Koleksi Buku Anak</title>
+  <style>
+    :root {
+      --bg-left-start: #f4c6d4;
+      --bg-left-end: #e59ab3;
+      --bg-card-left: rgba(255, 255, 255, 0.35);
+      --bg-light: #fff7f9;
+      --accent: #d97a9b;
+      --accent-hover: #c36284;
+      --text-dark: #3b232d;
+      --muted: #8c6876;
+      --border: #f0d6de;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      background: var(--bg-light);
+      color: var(--text-dark);
+    }
+    .brand-panel {
+      background: radial-gradient(circle at top left, var(--bg-left-start), var(--bg-left-end));
+      color: #3a1d29;
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+    .brand-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #fff;
+      color: var(--accent-hover);
+      font-weight: 700;
+      font-size: 24px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(163, 73, 108, 0.16);
+    }
+    .brand-panel h1 { margin: 0; font-size: 32px; letter-spacing: 0.5px; }
+    .brand-panel p { margin: 0; color: #532c3b; line-height: 1.6; max-width: 420px; }
+    .preview-box {
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: var(--bg-card-left);
+      backdrop-filter: blur(6px);
+      border-radius: 14px;
+      padding: 20px;
+      max-width: 420px;
+      color: #3a1d29;
+      font-size: 14px;
+    }
+    .form-panel {
+      display: grid;
+      place-items: center;
+      padding: 32px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .login-card h2 { margin: 0 0 8px; font-size: 28px; }
+    .subtitle { margin: 0 0 24px; color: var(--muted); font-size: 14px; }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .input-wrap { position: relative; }
+    input {
+      width: 100%;
+      padding: 12px 64px 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text-dark);
+      font-size: 14px;
+    }
+    input:focus {
+      outline: 2px solid rgba(217, 122, 155, 0.35);
+      border-color: var(--accent-hover);
+    }
+    .toggle-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--accent-hover);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.2s ease;
+    }
+    .btn-submit:hover { background: var(--accent-hover); }
+    .error-msg {
+      background: #ffe4ec;
+      color: #9d174d;
+      border: 1px solid #fbcfe8;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 860px) {
+      body { grid-template-columns: 1fr; }
+      .brand-panel { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="brand-panel">
+    <div class="brand-badge">B</div>
+    <div>
+      <h1>KOLEKSI BUKU ANAK</h1>
+      <p>Ruang baca digital dan manajemen katalog cerita anak untuk Owner serta Pembaca.</p>
+    </div>
+    <div class="preview-box">
+      Kelola daftar buku, tambah/hapus koleksi, dan baca cerita per halaman dengan nyaman.
+    </div>
+  </section>
+
+  <main class="form-panel">
+    <form class="login-card" method="POST" action="/login">
+      <div class="eyebrow">Selamat Datang</div>
+      <h2>Masuk ke Aplikasi Buku</h2>
+      <p class="subtitle">Silakan masuk menggunakan akun yang terdaftar.</p>
+
+      {% if error %}
+      <div class="error-msg">{{ error }}</div>
+      {% endif %}
+
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="Username" autocomplete="off" required />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input id="password" name="password" type="password" placeholder="Password" autocomplete="new-password" required />
+          <button type="button" class="toggle-btn" onclick="togglePass()">Lihat</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">Masuk ke Katalog</button>
+    </form>
+  </main>
+
+  <script>
+    function togglePass() {
+      const inp = document.getElementById("password");
+      const btn = document.querySelector(".toggle-btn");
+      const isHidden = inp.type === "password";
+      inp.type = isHidden ? "text" : "password";
+      btn.textContent = isHidden ? "Sembunyi" : "Lihat";
+    }
+  </script>
+</body>
+</html>

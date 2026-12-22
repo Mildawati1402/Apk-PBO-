@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koleksi Buku Cerita Anak</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+  :root {
+    --bs-body-bg: #fdf6f8;
+    --bs-body-color: #32242a;
+    --bs-border-color: #ebd5dd;
+  }
+
+  body.bg-light,
+  body {
+    background-color: #fdf6f8 !important;
+    color: #32242a !important;
+  }
+
+  .card {
+    background-color: #ffffff;
+    border-color: #ebd5dd !important;
+  }
+
+  .card-header.bg-primary,
+  .bg-primary {
+    background-color: #cf8da5 !important;
+    color: #ffffff !important;
+    border-color: #be7b94 !important;
+  }
+
+  .btn-primary,
+  .btn-dark {
+    background-color: #cf8da5 !important;
+    border-color: #be7b94 !important;
+    color: #ffffff !important;
+  }
+
+  .btn-primary:hover,
+  .btn-dark:hover {
+    background-color: #b5718a !important;
+    border-color: #a36079 !important;
+  }
+
+  .btn-outline-danger {
+    color: #a64d6d !important;
+    border-color: #d9a7b8 !important;
+  }
+
+  .btn-outline-danger:hover {
+    background-color: #f6e3ea !important;
+    color: #7a324d !important;
+  }
+
+  .badge.bg-warning,
+  .badge.bg-secondary,
+  .badge.bg-info {
+    background-color: #f5dfe7 !important;
+    color: #7a3f56 !important;
+  }
+
+  .table {
+    --bs-table-bg: #ffffff;
+    --bs-table-striped-bg: #fcf5f8;
+    --bs-table-hover-bg: #f7e8ee;
+    --bs-table-border-color: #ebd5dd;
+  }
+
+  .form-control,
+  .form-select {
+    background-color: #fffdfd !important;
+    border-color: #e4cad4 !important;
+    color: #32242a !important;
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    border-color: #c57f99 !important;
+    box-shadow: 0 0 0 0.2rem rgba(207, 141, 165, 0.25) !important;
+  }
+</style>
+</head>
+<body class="bg-light">
+<div class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <h2 class="m-0">Koleksi Buku Cerita Anak</h2>
+        <div class="d-flex align-items-center gap-2">
+            {% if username %}
+            <span class="badge {{ 'bg-warning text-dark' if role == 'owner' else 'bg-secondary' }}">
+                {{ username }} ({{ 'Owner' if role == 'owner' else 'Pembaca' }})
+            </span>
+            <a href="/logout" class="btn btn-sm btn-outline-danger">Logout</a>
+            {% else %}
+            <a href="/login" class="btn btn-sm btn-dark">Login Owner / Pembaca</a>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if role == 'owner' %}
+    <!-- Form Tambah Buku (Khusus Owner) -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">Tambah Buku Baru</div>
+        <div class="card-body">
+            <form action="/add" method="POST" class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Judul Buku *</label>
+                    <input type="text" name="title" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Penulis *</label>
+                    <input type="text" name="author" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Ilustrator</label>
+                    <input type="text" name="illustrator" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Kategori / Tema</label>
+                    <select name="category_id" class="form-select">
+                        <option value="">-- Pilih Kategori --</option>
+                        {% for cat in categories %}
+                        <option value="{{ cat.id }}">{{ cat.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Kelompok Usia</label>
+                    <select name="age_group" class="form-select">
+                        <option value="0-3 Tahun">0-3 Tahun</option>
+                        <option value="4-6 Tahun" selected>4-6 Tahun</option>
+                        <option value="7-9 Tahun">7-9 Tahun</option>
+                        <option value="10-12 Tahun">10-12 Tahun</option>
+                        <option value="Semua Umur">Semua Umur</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Bahasa</label>
+                    <select name="language" class="form-select">
+                        <option value="Indonesia" selected>Indonesia</option>
+                        <option value="Inggris">Inggris</option>
+                        <option value="Bilingual">Bilingual</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Status Baca</label>
+                    <select name="status" class="form-select">
+                        <option value="Belum Dibacakan">Belum Dibacakan</option>
+                        <option value="Sedang Dibaca">Sedang Dibaca</option>
+                        <option value="Sudah Dibaca">Sudah Dibaca</option>
+                        <option value="Favorit Anak">Favorit Anak</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Rating (0-5)</label>
+                    <input type="number" name="rating" min="0" max="5" value="0" class="form-control">
+                </div>
+                <div class="col-md-10">
+                    <label class="form-label">Pesan Moral</label>
+                    <input type="text" name="moral_value" class="form-control" placeholder="Contoh: Rajin membaca dan selalu berkata jujur">
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-success w-100">Simpan Buku</button>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Isi Cerita (pisah halaman pakai ---HALAMAN---)</label>
+                    <textarea name="content" rows="4" class="form-control" placeholder="Halaman 1...&#10;---HALAMAN---&#10;Halaman 2..."></textarea>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Filter & Pencarian -->
+    <form method="GET" action="/" class="row g-2 mb-3">
+        <div class="col-md-5">
+            <input type="text" name="search" value="{{ search or '' }}" class="form-control" placeholder="Cari judul, penulis, atau pesan moral...">
+        </div>
+        <div class="col-md-3">
+            <select name="age_group" class="form-select">
+                <option value="">Semua Kelompok Usia</option>
+                <option value="0-3 Tahun" {% if selected_age == '0-3 Tahun' %}selected{% endif %}>0-3 Tahun</option>
+                <option value="4-6 Tahun" {% if selected_age == '4-6 Tahun' %}selected{% endif %}>4-6 Tahun</option>
+                <option value="7-9 Tahun" {% if selected_age == '7-9 Tahun' %}selected{% endif %}>7-9 Tahun</option>
+                <option value="10-12 Tahun" {% if selected_age == '10-12 Tahun' %}selected{% endif %}>10-12 Tahun</option>
+                <option value="Semua Umur" {% if selected_age == 'Semua Umur' %}selected{% endif %}>Semua Umur</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Cari / Filter</button>
+        </div>
+        <div class="col-md-2">
+            <a href="/" class="btn btn-secondary w-100">Reset</a>
+        </div>
+    </form>
+
+    <!-- Daftar Buku -->
+    <div class="card shadow-sm">
+        <div class="card-body table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Judul & Penulis</th>
+                        <th>Kategori</th>
+                        <th>Usia</th>
+                        <th>Pesan Moral</th>
+                        <th>Rating</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for book in books %}
+                    <tr>
+                        <td>
+                            <strong>{{ book.title }}</strong><br>
+                            <small class="text-muted">Penulis: {{ book.author }}{% if book.illustrator %} | Ilus: {{ book.illustrator }}{% endif %}</small>
+                        </td>
+                        <td>{{ book.category_name or '-' }}</td>
+                        <td><span class="badge bg-info text-dark">{{ book.age_group }}</span></td>
+                        <td>{{ book.moral_value or '-' }}</td>
+                        <td>{{ '⭐' * book.rating if book.rating else '-' }}</td>
+                        <td>
+                            <form action="/update/{{ book.id }}" method="POST">
+                                <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                                    <option value="Belum Dibacakan" {% if book.status == 'Belum Dibacakan' %}selected{% endif %}>Belum Dibacakan</option>
+                                    <option value="Sedang Dibaca" {% if book.status == 'Sedang Dibaca' %}selected{% endif %}>Sedang Dibaca</option>
+                                    <option value="Sudah Dibaca" {% if book.status == 'Sudah Dibaca' %}selected{% endif %}>Sudah Dibaca</option>
+                                    <option value="Favorit Anak" {% if book.status == 'Favorit Anak' %}selected{% endif %}>Favorit Anak</option>
+                                </select>
+                            </form>
+                        </td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                <a href="{{ url_for('read_book', book_id=book.id) }}" class="btn btn-primary btn-sm">Baca</a>
+                                {% if role == 'owner' %}
+                                <form action="/delete/{{ book.id }}" method="POST" onsubmit="return confirm('Hapus buku ini?')">
+                                    <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                                </form>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">Belum ada buku di koleksi.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>
